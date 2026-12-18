@@ -1,1 +1,42 @@
-# GraphWeave
+# Representing groups of graphs with variational autoencoders
+
+> **Source code release planned** — This repository currently contains documentation only. I plan to share the model and evaluation code with a synthetic example, subject to permission from the University of Warwick. This overview covers my doctoral research at Warwick.
+
+Can one generated graph stand in for a group of similar graphs? A second question turned out to be just as important. Can the model work out which graphs belong together in the first place?
+
+![Group-aware training reduced the structural gap from 0.337 to 0.052 and from 0.316 to 0.031 on the two partitions](assets/gap.svg)
+
+A medoid is an actual graph chosen to represent a cluster. I compared both decoders on exactly the same groups, then repeated the comparison with groups formed by the other model. In both cases the group-aware decoder came closer to the medoid on every seed. The medoid still performed better on average.
+
+**Could the model discover the groups?** Agreement with the synthetic labels remained near chance. The improvement above measures how well a model represents an existing group.
+
+[See the six paired comparisons from the 1.x study (CSV)](assets/gap.csv)
+
+## What a reconstruction looks like
+
+![Three synthetic graph families, each with the original graph, an individual reconstruction and a sample decoded from the cluster centre](assets/reconstruction.png)
+
+*Earlier reconstruction diagnostic, baseline seed 11. Each graph has its own layout. Read across each row to compare connections, not node positions.*
+
+The middle row shows why I measured more than node count. All three graphs have 48 nodes, but the individual reconstruction contains a disconnected pair. This diagnostic predates the group-training comparison above.
+
+### Before sampling the edges
+
+![Predicted edge probabilities for three synthetic graphs with 32 nodes each](assets/edges.png)
+
+The earlier baseline produced these probabilities before sampling individual connections. In the hub example, a bright row and its matching column show a node with many likely neighbours. Each panel uses the saved node order for that graph.
+
+## What I built
+
+My supervisor proposed the overall approach of encoding, clustering and decoding graphs. I developed the models and most of the experimental software, including graph-level autoencoders, variational autoencoders, node matching, resumable training and reconstruction diagnostics.
+
+One message-passing model reconstructed directed edges, their weights and node attributes. I ran comparisons across random seeds and plotted generated prototypes alongside medoids on held-out graphs.
+
+## Experimental settings
+
+- The original undirected benchmark contained 3,000 synthetic graphs with 20–50 nodes.
+- Later tests used directed, weighted graphs with 12–24 nodes and one continuous attribute per node.
+
+These are different experimental settings. The results above should not be assumed to apply to every graph type or scale.
+
+**Tools** — Python, PyTorch, NetworkX, igraph, NumPy, SciPy, scikit-learn, Matplotlib and pytest. I used CPU runs for testing and CUDA on a single RTX 3090 for local experiments.

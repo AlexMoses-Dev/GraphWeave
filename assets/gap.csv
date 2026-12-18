@@ -1,0 +1,7 @@
+grouping_model,seed,reconstruction_gap,group_aware_gap
+reconstruction,11,0.2335181,0.0624469
+reconstruction,22,0.5029140,0.0376347
+reconstruction,33,0.2733716,0.0566699
+group-aware,11,0.2113130,0.0445680
+group-aware,22,0.4202147,0.0130399
+group-aware,33,0.3160485,0.0339032
