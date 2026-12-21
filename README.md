@@ -8,7 +8,7 @@ Can one generated graph stand in for a group of similar graphs? A second questio
 
 A medoid is an actual graph chosen to represent a cluster. I compared both decoders on exactly the same groups, then repeated the comparison with groups formed by the other model. In both cases the group-aware decoder came closer to the medoid on every seed. The medoid still performed better on average.
 
-**Could the model discover the groups?** Agreement with the synthetic labels remained near chance. The improvement above measures how well a model represents an existing group.
+**Could the model discover the groups?** In this 1.x study, agreement with the synthetic labels remained near chance. The improvement above measures how well a model represents an existing group.
 
 [See the six paired comparisons from the 1.x study (CSV)](assets/gap.csv)
 
@@ -37,6 +37,19 @@ One message-passing model reconstructed directed edges, their weights and node a
 - The original undirected benchmark contained 3,000 synthetic graphs with 20–50 nodes.
 - Later tests used directed, weighted graphs with 12–24 nodes and one continuous attribute per node.
 
-These are different experimental settings. The results above should not be assumed to apply to every graph type or scale.
+### What the earlier undirected baseline showed
+
+Would I have picked the same model for reconstructing edges and finding groups? I trained both models with three random seeds on the same 3,000 graphs. Within each split, I matched node and edge counts across the hub, community and small-world families.
+
+| Model | Edge reconstruction error (BCE, lower is better) | Agreement with graph families (ARI, higher is better) |
+| --- | ---: | ---: |
+| Autoencoder | 0.2624–0.2641 | 0.013–0.039 |
+| Variational autoencoder | 0.2669–0.2679 | 0.522–0.525 |
+
+*Ranges across three seeds on held-out graphs. After clustering, I measured agreement with the family labels using the adjusted Rand index (ARI).*
+
+The autoencoder reconstructed edges more accurately on every seed. The variational autoencoder did a better job of grouping graphs by family. Even so, in all six runs the medoid represented held-out graphs better on average than the decoded cluster centre.
+
+Each model formed its own groups in this baseline. In the 1.x comparison above, I held the groups fixed so I could compare the decoders directly.
 
 **Tools** — Python, PyTorch, NetworkX, igraph, NumPy, SciPy, scikit-learn, Matplotlib and pytest. I used CPU runs for testing and CUDA on a single RTX 3090 for local experiments.
