@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graph-prototypes"
+version = "0.1.0"
+description = "Graph-level variational autoencoding and measured cluster prototypes"
+requires-python = ">=3.12"
+dependencies = ["torch>=2.6", "numpy>=2", "scipy>=1.15", "networkx>=3.4", "scikit-learn>=1.6", "matplotlib>=3.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+graph-prototypes = "graph_prototypes.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,6 +1,6 @@
 # Representing groups of graphs with variational autoencoders
 
-> **Source code release planned** — This repository currently contains documentation only. I plan to share the model and evaluation code with a synthetic example, subject to permission from the University of Warwick. This overview covers my doctoral research at Warwick.
+> **Stage 1 is available** — [Run the CPU demo](#run-the-cpu-demo) to train and evaluate the two undirected baseline models on synthetic graphs. This overview covers my doctoral research at Warwick.
 
 Can one generated graph stand in for a group of similar graphs? A second question turned out to be just as important. Can the model work out which graphs belong together in the first place?
 
@@ -53,3 +53,17 @@ The autoencoder reconstructed edges more accurately on every seed. The variation
 Each model formed its own groups in this baseline. In the 1.x comparison above, I held the groups fixed so I could compare the decoders directly.
 
 **Tools** — Python, PyTorch, NetworkX, igraph, NumPy, SciPy, scikit-learn, Matplotlib and pytest. I used CPU runs for testing and CUDA on a single RTX 3090 for local experiments.
+
+## Run the CPU demo
+
+From the repository root in Windows PowerShell with [uv](https://docs.astral.sh/uv/) and Python 3.14 installed, run
+
+```powershell
+uv venv --python 3.14
+uv pip install -r requirements-cpu.txt -e .
+powershell -ExecutionPolicy Bypass -File .\scripts\run-smoke.ps1
+```
+
+The script runs the tests and trains both models for two epochs on a 90-graph dataset. Allow about 35 seconds after installation on the tested Windows machine (Python 3.14.0). This small run checks the pipeline. The baseline results above come from the separate 3,000-graph study.
+
+Open `artifacts/smoke/report.md` and follow either model link for plots and prototype comparisons. Repeat the command to resume compatible work. After editing code or settings, add `-Output artifacts/second-run` to the PowerShell script command to start fresh.
